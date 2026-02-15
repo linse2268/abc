@@ -81,7 +81,7 @@
     <script>
       const h1 = document.getElementById("h1");
       const cover = document.getElementById("cover");
-      const abc = [
+      const letters = [
         "A",
         "B",
         "C",
@@ -98,26 +98,46 @@
         "N",
         "O",
         "P",
-        "Q",
         "R",
         "S",
         "T",
         "U",
         "V",
         "W",
-        "X",
-        "Y",
-        "Z",
+        "Q"
       ];
+      let abc = [...letters]
+      console.log(abc)
+      console.log(abc.length)
+
+
+
 
       function letter() {
+        console.log("\n ---------------------------")
+        console.log("letter function has been called")
+        
         cover.style.animation = "none";
         cover.offsetHeight;
         cover.style.animation = "uncover 2s ease-out 1";
+        
+        arrayLength = abc.length
+        console.log("arraylength: " + arrayLength)
+        if (arrayLength === 0) {
+          abc = [...letters]
+        }
+        console.log("original array: " + abc)
+        console.log("arraylength: " + arrayLength)
 
-        let randomInt = Math.floor(Math.random() * 26);
-        h1.innerText = abc[randomInt];
-        console.log(abc[randomInt]);
+
+        let randomInt = Math.floor(Math.random() * abc.length);
+        console.log(randomInt)
+        let newLetter = abc[randomInt];
+        h1.innerText = newLetter
+        abc.splice(randomInt, 1)
+        console.log(newLetter);
+        console.log("New array: " + abc)
+        console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
       }
     </script>
   </body>
